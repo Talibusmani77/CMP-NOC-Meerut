@@ -1,18 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-    AlertCircle,
-    ArrowRight,
-    Briefcase,
-    CheckCircle2,
-    Eye,
-    EyeOff,
-    Loader2,
-    Lock,
-    LogIn,
-    Mail,
-    Phone,
-    Send,
-    Shield
+  AlertCircle,
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  LogIn,
+  Mail,
+  Phone,
+  Send,
+  Shield
 } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -87,61 +87,63 @@ export default function CompleteAuthForm({ setUser }) {
     }, 1500);
   };
 
- const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError('');
-  setSuccess('');
-  setLoading(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    setLoading(true);
 
-  // ✅ Clean pooled payload
-  const submissionData = {
-    role: formData.role,
-    loginMethod,
-    authType: otpSent ? 'OTP' : 'Password',
-    email: loginMethod === 'email' ? formData.email : null,
-    phone: loginMethod === 'phone' ? formData.phone : null,
-    password: otpSent ? null : formData.password,
-    otp: otpSent ? formData.otp : null
-  };
+    // ✅ Clean pooled payload
+    const submissionData = {
+      role: formData.role,
+      loginMethod,
+      authType: otpSent ? 'OTP' : 'Password',
+      email: loginMethod === 'email' ? formData.email : null,
+      phone: loginMethod === 'phone' ? formData.phone : null,
+      password: otpSent ? null : formData.password,
+      otp: otpSent ? formData.otp : null
+    };
 
-  try {
-    // ✅ MOCK API (shows payload in Network tab)
-    await fetch("https://jsonplaceholder.typicode.com/posts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(submissionData)
-    });
-
-    setSuccess("Login successful! Redirecting...");
-
-    // ✅ Set user (optional, same as earlier)
-    if (setUser) {
-      setUser({
-        role: formData.role,
-        email: formData.email,
-        phone: formData.phone
+    try {
+      // ✅ MOCK API (shows payload in Network tab)
+      await fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(submissionData)
       });
-    }
 
-    // ✅ ROLE-BASED REDIRECT (same behavior as before)
-    setTimeout(() => {
-      if (formData.role === 'Municipal Commissioner') {
-        navigate('/municipal-dashboard');
-      } else if (formData.role === 'Applicant / Utility Agency') {
-        navigate('/applicant-dashboard');
-      } else {
-        navigate('/dashboard'); // fallback
+      setSuccess("Login successful! Redirecting...");
+
+      // ✅ Set user (optional, same as earlier)
+      if (setUser) {
+        setUser({
+          role: formData.role,
+          email: formData.email,
+          phone: formData.phone
+        });
       }
-    }, 1000);
 
-  } catch (err) {
-    setError("Something went wrong while submitting data");
-  } finally {
-    setLoading(false);
-  }
-};
+      // ✅ ROLE-BASED REDIRECT (same behavior as before)
+      setTimeout(() => {
+        if (formData.role === 'Municipal Commissioner') {
+          navigate('/municipal-dashboard');
+        } else if (formData.role === 'Applicant / Utility Agency') {
+          navigate('/applicant-dashboard');
+        } else if (formData.role === 'Zonal Officer') {
+          navigate('/zone-dashboard');
+        } else {
+          navigate('/dashboard'); // fallback
+        }
+      }, 1000);
+
+    } catch (err) {
+      setError("Something went wrong while submitting data");
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
 

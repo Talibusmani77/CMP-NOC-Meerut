@@ -20,6 +20,12 @@ import VerificationTab from './Applicant/WorkCompletion/VerificationTab';
 import CertificateTab from './Applicant/WorkCompletion/CertificateTab';
 
 
+import ZoneDashboard from './ZoneOfficer/Dashboard';
+import ZoneApplications from './ZoneOfficer/Applications';
+import ZoneOverview from './ZoneOfficer/ZoneOverview';
+import ZonePendency from './ZoneOfficer/PendencyTracking';
+import ZoneReports from './ZoneOfficer/ReportsAnalytics';
+import ZonePenalties from './ZoneOfficer/Penalties';
 function App() {
   const [user, setUser] = useState(null);
 
@@ -147,6 +153,67 @@ function App() {
           <Route path="verification" element={<VerificationTab />} />
           <Route path="certificate" element={<CertificateTab />} />
         </Route>
+
+        <Route
+          path="/zone-dashboard"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZoneDashboard user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/zone-applications"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZoneApplications user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/zone-overview"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZoneOverview user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/zone-pendency"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZonePendency user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/zone-reports"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZoneReports user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/zone-penalties"
+          element={
+            user?.role === 'Zonal Officer' ? (
+              <ZonePenalties user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
 
         <Route path="/noc-portal" element={<NOCPortal />} />
       </Routes>
