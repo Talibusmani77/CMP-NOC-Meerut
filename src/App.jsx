@@ -215,6 +215,8 @@ function App() {
           }
         />
 
+        
+
         <Route path="/noc-portal" element={<NOCPortal />} />
       </Routes>
     </Router>
